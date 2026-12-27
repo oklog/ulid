@@ -503,6 +503,12 @@ func (id *ULID) Scan(src interface{}) error {
 	case nil:
 		return nil
 	case string:
+		// Drivers may return binary columns as string. Accept both the
+		// 16-byte binary form and the 26-character text encoding, as for
+		// []byte below. The lengths differ, so the forms cannot be confused.
+		if len(x) == len(*id) {
+			return id.UnmarshalBinary([]byte(x))
+		}
 		return id.UnmarshalText([]byte(x))
 	case []byte:
 		// Drivers often return text/varchar columns as []byte. Accept both
