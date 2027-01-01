@@ -48,7 +48,7 @@ func main() {
 	case "unix":
 		formatFunc = func(t time.Time) string { return fmt.Sprint(t.Unix()) }
 	case "ms":
-		formatFunc = func(t time.Time) string { return fmt.Sprint(t.UnixNano() / 1e6) }
+		formatFunc = func(t time.Time) string { return fmt.Sprint(ulid.Timestamp(t)) }
 	default:
 		fmt.Fprintf(os.Stderr, "invalid --format %s\n", *format)
 		os.Exit(1)
